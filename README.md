@@ -1,6 +1,6 @@
 # Electron Hello World CI/CD Demo
 
-这是一个最小可运行的 Electron 示例，用来演示如何在本地开发，并通过 GitHub Actions 在 Windows、macOS、Linux 三个平台自动打包。
+这是一个最小可运行的 Electron 示例仓库，用来演示 Electron 在 Linux、Windows、macOS 上的 CI/CD 打包、构建产物上传，以及基于 Git tag 的 GitHub Release 自动发布。
 
 ## 功能范围
 
