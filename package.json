@@ -1,47 +1,48 @@
 {
-  "name": "electron-cicd-hello-world",
-  "version": "1.0.0",
-  "description": "Minimal Electron Hello World app with cross-platform CI/CD packaging.",
-  "main": "main.js",
-  "author": "",
-  "license": "MIT",
-  "scripts": {
-    "dev": "electron .",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder"
-  },
-  "devDependencies": {
-    "electron": "^28.3.3",
-    "electron-builder": "^24.13.3"
-  },
-  "build": {
-    "appId": "com.example.electronhelloworld",
-    "productName": "ElectronHelloWorld",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "index.html",
-      "main.js",
-      "preload.js",
-      "package.json"
-    ],
-    "win": {
-      "target": [
-        "nsis"
-      ]
-    },
-    "mac": {
-      "target": [
-        "dmg"
-      ],
-      "category": "public.app-category.developer-tools"
-    },
-    "linux": {
-      "target": [
-        "AppImage"
-      ],
-      "category": "Utility"
-    }
-  }
+    "name":  "electron-cicd-hello-world",
+    "version":  "1.0.1",
+    "description":  "Minimal Electron Hello World app with cross-platform CI/CD packaging.",
+    "main":  "main.js",
+    "author":  "",
+    "license":  "MIT",
+    "scripts":  {
+                    "dev":  "electron .",
+                    "pack":  "electron-builder --dir",
+                    "dist":  "electron-builder",
+                    "dist:ci":  "electron-builder --publish=never"
+                },
+    "devDependencies":  {
+                            "electron":  "^28.3.3",
+                            "electron-builder":  "^24.13.3"
+                        },
+    "build":  {
+                  "appId":  "com.example.electronhelloworld",
+                  "productName":  "ElectronHelloWorld",
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "files":  [
+                                "index.html",
+                                "main.js",
+                                "preload.js",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             "nsis"
+                                         ]
+                          },
+                  "mac":  {
+                              "target":  [
+                                             "dmg"
+                                         ],
+                              "category":  "public.app-category.developer-tools"
+                          },
+                  "linux":  {
+                                "target":  [
+                                               "AppImage"
+                                           ],
+                                "category":  "Utility"
+                            }
+              }
 }

@@ -90,7 +90,7 @@ npm run dist
 默认触发方式：
 
 - 推送到 `main`
-- 推送版本 tag，例如 `v1.0.0`
+- 推送版本 tag，例如 `v1.0.1`
 - 手动触发 `workflow_dispatch`
 
 流水线会在以下 runner 上执行：
@@ -103,10 +103,10 @@ npm run dist
 
 ```bash
 npm ci
-npm run dist
+npm run dist:ci
 ```
 
-工作流里也显式设置了 Electron 和 electron-builder 的镜像环境变量，避免 CI 环境忽略本地 npm 配置。
+工作流里显式设置了 Electron 和 electron-builder 的镜像环境变量，同时在 CI 中使用 `electron-builder --publish=never`，避免它和单独的 GitHub Release job 重复发布。
 
 ### 当前 CI 和 Release 的分工
 
@@ -116,11 +116,9 @@ npm run dist
 
 ### 自动发版规则
 
-当前仓库已经支持“推 tag 自动发 GitHub Release”。
-
 版本规则固定为：
 
-- git tag 使用 `vX.Y.Z` 格式，例如 `v1.0.0`
+- git tag 使用 `vX.Y.Z` 格式，例如 `v1.0.1`
 - `package.json` 中的 `version` 必须是对应的 `X.Y.Z`
 
 如果 tag 和 `package.json` 版本不一致，工作流会直接失败，不会创建 Release。
@@ -129,8 +127,8 @@ npm run dist
 
 ```bash
 npm version 1.0.1 --no-git-tag-version
-git add package.json package-lock.json
-git commit -m "release: v1.0.1"
+git add package.json package-lock.json .github/workflows/build.yml README.md
+git commit -m "fix: prevent electron-builder auto publish in ci"
 git tag v1.0.1
 git push origin main
 git push origin v1.0.1
@@ -142,22 +140,3 @@ git push origin v1.0.1
 - 自动创建名为 `v1.0.1` 的 GitHub Release
 - 自动生成 release notes
 - 上传 `.exe`、`.dmg`、`.AppImage` 到 Release assets
-
-## 当前验证结果
-
-当前仓库已经在本机 Windows 环境完成过一次：
-
-- `npm install`
-- `npm run dist`
-
-并成功生成了 Windows 的 NSIS 安装包。
-
-## 后续扩展方向
-
-如果后面要升级成可正式发布的 Electron CI/CD，可以继续加入：
-
-- Windows 代码签名
-- macOS 签名和 notarization
-- 自动更新
-- 多环境构建参数
-- prerelease / 正式版分流
